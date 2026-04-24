@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI Lernquellen – Übersicht für Berater</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f5f5f0;
+    color: #1a1a1a;
+    padding: 2rem;
+    min-width: 900px;
+  }
+  .page { max-width: 1300px; margin: 0 auto; }
+
+  /* Header */
+  .header { margin-bottom: 2rem; }
+  .header h1 { font-size: 22px; font-weight: 600; color: #111; margin-bottom: 6px; }
+  .header p { font-size: 13px; color: #666; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 2rem; padding: 12px 16px; background: #fff; border-radius: 10px; border: 1px solid #e5e5e3; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #555; }
+  .ldot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .lsq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Section */
+  .section { margin-bottom: 2.5rem; }
+  .sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; padding-bottom: 10px; border-bottom: 1.5px solid #e0e0da; }
+  .sec-icon { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .sec-title { font-size: 15px; font-weight: 600; color: #111; }
+  .sec-sub { font-size: 11.5px; color: #888; margin-left: auto; }
+
+  /* Grid */
+  .grid { display: grid; gap: 10px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border: 1px solid #e5e5e3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); border-color: #ccc; }
+  .card.must { border-left: 3px solid #185FA5; }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .card-name { font-size: 13px; font-weight: 600; color: #111; line-height: 1.35; flex: 1; }
+  .card-meta { font-size: 11px; color: #888; }
+  .card-why { font-size: 11.5px; color: #444; line-height: 1.5; flex: 1; }
+
+  /* Badges */
+  .badge { display: inline-flex; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+  .badge-must { background: #deeaf9; color: #0c3d7a; }
+  .badge-rec  { background: #e2f0d4; color: #235412; }
+  .badge-opt  { background: #fef0d8; color: #7a4200; }
+  .badge-sit  { background: #f0f0ec; color: #555; }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 3px; }
+  .tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f0f0ec; color: #666; }
+
+  /* Links */
+  .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; border-top: 1px solid #f0f0ec; }
+  .links { display: flex; gap: 5px; flex-wrap: wrap; }
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; padding: 4px 9px; border-radius: 5px;
+    text-decoration: none; font-weight: 500;
+    transition: opacity 0.12s;
+  }
+  .link-btn:hover { opacity: 0.8; }
+  .link-li   { background: #deeaf9; color: #0c447c; }
+  .link-yt   { background: #fde8e8; color: #8b1a1a; }
+  .link-pod  { background: #eeedfc; color: #2e2680; }
+  .link-free { background: #e2f0d4; color: #235412; }
+
+  /* Platform icons */
+  .pt { display: inline-flex; align-items: center; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .pt-li   { background: #deeaf9; color: #185FA5; }
+  .pt-yt   { background: #fde8e8; color: #c00; }
+  .pt-pod  { background: #eeedfc; color: #3C3489; }
+  .pt-free { background: #e2f0d4; color: #3B6D11; }
+
+  /* Footer note */
+  .footnote { margin-top: 2.5rem; padding: 14px 18px; background: #fff; border-radius: 10px; border: 1px solid #e5e5e3; font-size: 12px; color: #666; line-height: 1.6; }
+  .footnote strong { color: #333; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>KI Lernquellen — Übersicht für Berater</h1>
+    <p>Kuratierte Lernformate mit Berater-Relevanz, direkten Links und Empfehlungen · Stand April 2026</p>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="ldot" style="background:#185FA5"></div> LinkedIn Learning</div>
+    <div class="leg"><div class="ldot" style="background:#c00"></div> YouTube</div>
+    <div class="leg"><div class="ldot" style="background:#3C3489"></div> Podcast</div>
+    <div class="leg"><div class="ldot" style="background:#3B6D11"></div> Kostenlose Plattform</div>
+    <div class="leg" style="margin-left:12px"><div class="lsq" style="background:#0c447c"></div> Pflicht für Berater</div>
+    <div class="leg"><div class="lsq" style="background:#3B6D11"></div> Empfohlen</div>
+    <div class="leg"><div class="lsq" style="background:#7a4200"></div> Optional / Situativ</div>
+  </div>
+
+  <!-- LINKEDIN LEARNING -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#deeaf9;color:#185FA5">in</div>
+      <div class="sec-title">LinkedIn Learning</div>
+      <div class="sec-sub">Abo erforderlich · Zertifikate verfügbar</div>
+    </div>
+    <div class="grid g4">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">KI: Geschichte, Techniken, Einsatzgebiete</div>
+          <span class="badge badge-rec">Empfohlen</span>
+        </div>
+        <div class="card-meta">Clemens Wasner · 72 Min. · 2020</div>
+        <div class="card-why">Historischer Kontext hilft Beratern, KI-Hype von echtem Wandel zu trennen und glaubwürdig mit Kunden zu sprechen.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Geschichte</span><span class="tag">Grundlagen</span><span class="tag">Risiken</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/kunstliche-intelligenz-grundlagen-der-naturlichen-intelligenz" target="_blank">Zum Kurs ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">KI: Grundwissen für Manager & Führungskräfte</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">Axel Rittershaus · 55 Min. · 2023</div>
+        <div class="card-why">Spricht Entscheider-Sprache. Vermittelt, warum KI-Projekte scheitern – direkter Beratungsnutzen für Change & KI-Strategie.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Business</span><span class="tag">Strategie</span><span class="tag">Projekte</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/kunstliche-intelligenz-grundwissen-fur-manager-und-fuhrungskrafte" target="_blank">Zum Kurs ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">Generative KI für Führungskräfte</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">Tomer Cohen (LinkedIn CPO) · 54 Min. · 2023</div>
+        <div class="card-why">Zeigt Branchendisruption durch GenAI – unverzichtbar für proaktive Kundenberatung zu Chancen und Risiken.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">GenAI</span><span class="tag">Disruption</span><span class="tag">Branchen</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/generative-ki-fur-fuhrungskrafte" target="_blank">Zum Kurs ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">Prompt Engineering – Grundlagen</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">Sascha Wolter · ~2 Std. · 2023</div>
+        <div class="card-why">Tägliches Werkzeug: Präsentationen, Analysen, Recherche und Kundenmails – alles wird mit guten Prompts schneller und besser.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Prompting</span><span class="tag">LLM</span><span class="tag">Praxis</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/prompt-engineering-grundlagen" target="_blank">Zum Kurs ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">Was ist generative KI?</div>
+          <span class="badge badge-rec">Empfohlen</span>
+        </div>
+        <div class="card-meta">Pinar Demirdag · 42 Min. · 2023</div>
+        <div class="card-why">Schneller Überblick für die Vorbereitung auf KI-Workshops oder Kundenpräsentationen. Gut als Auffrischung vor Pitches.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">GenAI</span><span class="tag">Ethik</span><span class="tag">Überblick</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/was-ist-generative-ki" target="_blank">Zum Kurs ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">Grundwissen Generative KI (Microsoft & LinkedIn)</div>
+          <span class="badge badge-rec">Empfohlen</span>
+        </div>
+        <div class="card-meta">Lernpfad · 3 Std. 46 Min. · 2023</div>
+        <div class="card-why">Strukturierter Lernpfad für das gesamte Team – einheitlicher Wissensstand verbessert Zusammenarbeit im Projekt.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">GenAI</span><span class="tag">Microsoft 365</span><span class="tag">Team</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/paths/grundwissen-generative-ki-bereitgestellt-von-microsoft-und-linkedin" target="_blank">Lernpfad ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">ChatGPT Grundkurs</div>
+          <span class="badge badge-sit">Situativ</span>
+        </div>
+        <div class="card-meta">Timothy Meixner · ~1,5 Std. · 2023</div>
+        <div class="card-why">Praxisnah für Dokumentenerstellung und Recherche im Projektalltag. Einstieg in konkrete Tool-Nutzung.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">ChatGPT</span><span class="tag">Texte</span><span class="tag">Praxis</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/chatgpt-grundkurs" target="_blank">Zum Kurs ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">Chatbots, Conversational AI & GenAI</div>
+          <span class="badge badge-opt">Optional</span>
+        </div>
+        <div class="card-meta">Sascha Wolter · ~90 Min. · 2019/upd.</div>
+        <div class="card-why">Nur relevant bei Chatbot-Kundenprojekten. Für allgemeines Beratungs-Grundwissen nicht notwendig.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Chatbots</span><span class="tag">Conv. AI</span><span class="tag">Design</span></div>
+          <div class="links">
+            <a class="link-btn link-li" href="https://de.linkedin.com/learning/chatbots-conversational-ai-und-genai-grundlagen" target="_blank">Zum Kurs ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- YOUTUBE -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#fde8e8;color:#c00;font-size:11px">▶</div>
+      <div class="sec-title">YouTube — Kanäle & Formate</div>
+      <div class="sec-sub">Kostenlos · Jederzeit verfügbar</div>
+    </div>
+    <div class="grid g4">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">3Blue1Brown – Neural Networks</div>
+          <span class="badge badge-opt">Optional</span>
+        </div>
+        <div class="card-meta">Grant Sanderson · EN, dt. Untertitel · Serie ~4 Std.</div>
+        <div class="card-why">Technisches Tiefenverständnis für Berater, die KI-Architektur-Fragen beim Kunden fundiert beantworten müssen.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Neuronale Netze</span><span class="tag">Visualisierung</span></div>
+          <div class="links">
+            <a class="link-btn link-yt" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank">Playlist ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">Two Minute Papers</div>
+          <span class="badge badge-rec">Empfohlen</span>
+        </div>
+        <div class="card-meta">Károly Zsolnai-Fehér · EN · 2–5 Min./Video</div>
+        <div class="card-why">Hält Berater über neue KI-Entwicklungen auf dem Laufenden – wichtig, um als KI-Experte beim Kunden wahrgenommen zu werden.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Forschung</span><span class="tag">GenAI</span><span class="tag">Neuheiten</span></div>
+          <div class="links">
+            <a class="link-btn link-yt" href="https://www.youtube.com/@TwoMinutePapers" target="_blank">Zum Kanal ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">Lex Fridman Podcast</div>
+          <span class="badge badge-opt">Optional</span>
+        </div>
+        <div class="card-meta">Lex Fridman · EN · ~2–3 Std./Folge</div>
+        <div class="card-why">Tiefe Interviews mit KI-Vordenkern stärken Thought-Leadership-Kompetenz und strategischen KI-Weitblick.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Experten</span><span class="tag">KI-Zukunft</span><span class="tag">Strategie</span></div>
+          <div class="links">
+            <a class="link-btn link-yt" href="https://www.youtube.com/@lexfridman" target="_blank">Zum Kanal ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">KI-Campus YouTube-Kanal</div>
+          <span class="badge badge-rec">Empfohlen</span>
+        </div>
+        <div class="card-meta">Stifterverband · DE · 10–30 Min./Video</div>
+        <div class="card-why">Deutschsprachig, kostenlos, qualitativ hochwertig – ideal für Team-Onboarding ohne Vorkenntnisse.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Grundlagen</span><span class="tag">Gesellschaft</span><span class="tag">DE</span></div>
+          <div class="links">
+            <a class="link-btn link-yt" href="https://www.youtube.com/channel/UCtimfZyjzmkpOeLI1s88hcQ" target="_blank">Zum Kanal ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PODCASTS -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#eeedfc;color:#3C3489;font-size:14px">◉</div>
+      <div class="sec-title">Podcasts — Deutsch & Englisch</div>
+      <div class="sec-sub">Kostenlos · Unterwegs hörbar · Spotify / Apple Podcasts</div>
+    </div>
+    <div class="grid g3">
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">KI-Update (heise / The Decoder)</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">Isabel Grünewald · DE · 3× wöchentlich · ~10 Min.</div>
+        <div class="card-why">Tages-Briefing für Berater: In 10 Min. auf dem neuesten Stand. EU AI Act & Regulierungsthemen direkt beratungsrelevant. Ideal vor Kundenterminen.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">KI-News</span><span class="tag">Regulierung</span><span class="tag">Tools</span></div>
+          <div class="links">
+            <a class="link-btn link-pod" href="https://www.heise.de/thema/KI-Update" target="_blank">Website ↗</a>
+            <a class="link-btn link-pod" href="https://open.spotify.com/show/1rm6gMybQWnHePvY2eCpzp" target="_blank">Spotify ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">AI FIRST Podcast</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">Felix Schlenther · DE · wöchentlich · ~30–45 Min.</div>
+        <div class="card-why">KI aus Unternehmersicht eines Ex-Tech-CEO – genau die Perspektive, die Berater bei Entscheidern im Mittelstand antreffen. Hilft bei KI-Strategieprojekten.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">KI-Strategie</span><span class="tag">Unternehmen</span><span class="tag">Praxis</span></div>
+          <div class="links">
+            <a class="link-btn link-pod" href="https://open.spotify.com/show/3s2xMlM4KteFNXLRlrQMFE" target="_blank">Spotify ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">KI – und jetzt? (ARD / DFKI)</div>
+          <span class="badge badge-rec">Empfohlen</span>
+        </div>
+        <div class="card-meta">Kailouli & Burchardt · DE · wöchentlich · ~30 Min.</div>
+        <div class="card-why">Fallbeispiele helfen Beratern, KI-Konzepte verständlich an Kunden zu kommunizieren. Ethikaspekte wichtig für Change-Projekte.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Gesellschaft</span><span class="tag">Fallbeispiele</span><span class="tag">Ethik</span></div>
+          <div class="links">
+            <a class="link-btn link-pod" href="https://www.dfki.de/web/news-media/media/podcast-ki-und-jetzt" target="_blank">Zur Seite ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">Künstliche Intelligenz – F.A.Z. Podcast</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">Buxmann & Schmidt · DE · regelmäßig · ~40 Min.</div>
+        <div class="card-why">Wirtschaftliche KI-Auswirkungen, neue Geschäftsmodelle, ökonomische Effekte – genau das, was Berater in Strategie- und Transformationsprojekten brauchen.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Wirtschaft</span><span class="tag">Geschäftsmodelle</span><span class="tag">Ökonomie</span></div>
+          <div class="links">
+            <a class="link-btn link-pod" href="https://open.spotify.com/show/4biM3PvCPTVnDEsrqNH9rD" target="_blank">Spotify ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">Me, Myself and AI (MIT Sloan)</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">MIT Sloan Management Review · EN · ~30 Min.</div>
+        <div class="card-why">KI-Erfolgsgeschichten von Fortune-500-Unternehmen liefern Beratern Referenzen und Argumentationshilfen für Kundenpräsentationen und Angebote.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Best Practices</span><span class="tag">Unternehmens-KI</span><span class="tag">EN</span></div>
+          <div class="links">
+            <a class="link-btn link-pod" href="https://sloanreview.mit.edu/me-myself-and-ai/" target="_blank">Zur Seite ↗</a>
+            <a class="link-btn link-pod" href="https://open.spotify.com/show/1HbEMEMl2Wbr4s26BRSN4v" target="_blank">Spotify ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- KOSTENLOSE PLATTFORMEN -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#e2f0d4;color:#3B6D11;font-size:13px;font-weight:700">✓</div>
+      <div class="sec-title">Kostenlose Plattformen</div>
+      <div class="sec-sub">Ohne Abo · Ideal für Team-Onboarding</div>
+    </div>
+    <div class="grid g2">
+
+      <div class="card must">
+        <div class="card-top">
+          <div class="card-name">Elements of AI</div>
+          <span class="badge badge-must">Pflicht</span>
+        </div>
+        <div class="card-meta">Universität Helsinki / MinnaLearn · DE verfügbar · 15–20 Std. · Kostenlos · Zertifikat</div>
+        <div class="card-why">Bestes kostenloses Grundlagenformat für das gesamte Beraterteam. Kein Vorwissen nötig, strukturierter Aufbau, einheitlicher Wissensstand. Zertifikat auch fürs LinkedIn-Profil nutzbar.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Grundlagen</span><span class="tag">Keine Vorkenntnisse</span><span class="tag">Zertifikat</span><span class="tag">DE</span></div>
+          <div class="links">
+            <a class="link-btn link-free" href="https://www.elementsofai.de" target="_blank">Zur Plattform ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">KI-Campus (ki-campus.org)</div>
+          <span class="badge badge-rec">Empfohlen</span>
+        </div>
+        <div class="card-meta">Stifterverband / DFKI / HPI · DE · variabel · Kostenlos · BMBF-gefördert</div>
+        <div class="card-why">Qualitativ hochwertige, deutschsprachige Kurse als Ergänzung zu LinkedIn Learning – besonders für spezifische KI-Teilbereiche wie Machine Learning oder GenAI.</div>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">Grundlagen</span><span class="tag">GenAI</span><span class="tag">Machine Learning</span><span class="tag">DE</span></div>
+          <div class="links">
+            <a class="link-btn link-free" href="https://ki-campus.org" target="_blank">Zur Plattform ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footnote">
+    <strong>Empfohlene Lernreihenfolge für das Team:</strong>
+    1. Elements of AI als gemeinsame Basis (kostenlos, kein Vorwissen nötig) →
+    2. KI: Grundwissen für Manager & Führungskräfte (LinkedIn Learning) →
+    3. Generative KI für Führungskräfte (LinkedIn Learning) →
+    4. Prompt Engineering – Grundlagen (LinkedIn Learning) →
+    5. KI-Update Podcast als laufendes Tages-Briefing abonnieren
+  </div>
+
+</div>
+</body>
+</html>
